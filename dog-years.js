@@ -10,5 +10,5 @@ function dogYears(planet, age) {
         neptune: 164.79132
     }
     const oneDogYear = (age/31557600)*7
-    return (oneDogYear/planets[planet]).toFixed(2)
+    return Number((oneDogYear/planets[planet]).toFixed(2))
 }
