@@ -1,33 +1,10 @@
-is.num = function(value) {
-        return typeof value === 'number' && isFinite(value);
-}
-is.nan = function(value) {
-    return isNaN(value);
-}
-is.str = function(value) {
-    return typeof value === 'string';
-}
-is.bool = function(value) {
-    return typeof value === 'boolean';
-}
-is.undef = function(value) {
-    return typeof value === 'undefined';
-}
-is.def = function(value) {
-    return typeof value !== 'undefined';
-}
-is.arr = function(value) {
-    return Arrayis.isArray(value);
-}
-is.obj = function(value) {
-    return value !== null && typeof value === 'object' && !Arrayis.isArray(value);
-}
-is.fun = function(value) {
-    return typeof value === 'function';
-}
-is.truthy = function(value) {
-    return Boolean(value);
-}
-is.falsy = function(value) {
-    return !Boolean(value);
-}
+is.num = (arg) => (typeof num === 'number')
+is.nan = (arg) => (typeof nan === 'NaN')
+is.str = (arg) => (typeof str === 'string')
+is.bool = (arg) => (typeof bool === 'boolean')
+is.undef = (arg) => (typeof undef === 'undefined')
+is.def = (arg) => (typeof def === 'defined')
+is.arr = (arg) => (typeof arr === 'array')
+is.obj = (arg) => (typeof obj === 'object')
+is.truthy = (arg) => (typeof truthy === 'true')
+is.falsy = (arg) => (typeof falsy === 'false')
