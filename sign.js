@@ -1,5 +1,5 @@
 const sign = (arg) => {
-    if (arg >= 0) {
+    if (arg > 0) {
         return 1
     }else if (arg < 0) {
         return -1
