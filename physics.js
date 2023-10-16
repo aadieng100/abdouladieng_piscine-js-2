@@ -7,7 +7,7 @@ const getAcceleration = (obj) => {
             return obj['Δv']/obj['Δt']
         }
         if ('d' in obj && 't' in obj) {
-            return (2*obj['d'])/(obj['t'])^2
+            return ((2*obj['d'])/(obj['t']))^2
         }
     }
     return "impossible"
