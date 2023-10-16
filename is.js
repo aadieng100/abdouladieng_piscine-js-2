@@ -7,5 +7,5 @@ is.def = (arg) => (typeof arg !== 'undefined')
 is.arr = (arg) => Array.isArray(arg) ? true : false
 is.fun = (arg) => (typeof arg === 'function')
 is.obj = (arg) => arg !== null && typeof arg === 'object' && !Array.isArray(arg)
-is.truthy = (arg) => (typeof arg === 'true')
-is.falsy = (arg) => (typeof arg === 'false')
+is.truthy = (arg) => Boolean(arg)
+is.falsy = (arg) => !Boolean(arg)
