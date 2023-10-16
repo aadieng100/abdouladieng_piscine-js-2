@@ -1,12 +1,12 @@
 const getAcceleration = (obj) => {
     if (obj !== null && typeof obj === 'object' && !Array.isArray(obj)) {
-        if (isFinite(obj[f]) && isFinite(obj[m])) {
+        if ((typeof obj[f] !== 'undefined') && (typeof obj[m] !== 'undefined')) {
             return obj[f]/obj[m]
         }
-        if (isFinite(obj[Δv]) && isFinite(obj[Δt])) {
+        if ((typeof obj[Δv] !== 'undefined') && (typeof (obj[Δt]) !== 'undefined')) {
             return obj[Δv]/obj[Δt]
         }
-        if (isFinite(obj[d]) && isFinite(obj[t])) {
+        if ((typeof obj[d] !== 'undefined') && (typeof (obj[t]) !== 'undefined')) {
             return (2*obj[d])/(obj[t]^2)
         }
     }
