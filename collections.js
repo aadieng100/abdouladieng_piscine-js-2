@@ -7,20 +7,8 @@ const strToSet = (arg) => new Set(arg.split(""))
 const mapToObj = (arg) => Object.fromEntries(arg)
 const objToArr = (arg) => Object.values(arg)
 const objToMap = (arg) => new Map(Object.entries(arg))
-const arrToObj = (arg) => {
-    const Obj = {}
-    for (let i = 0 ; i < arg.length; i++) {
-        Obj[''+i] = arg[i]
-    }
-    return Obj
-}
-const strToObj = (arg) => {
-    const Obj = {}
-    for (let i = 0 ; i < arg.length; i++) {
-        Obj[''+i] = arg[i]
-    }
-    return Obj
-}
+const arrToObj = (arg) => Object.fromEntries(arg.entries())
+const strToObj = (arg) => Object.fromEntries([...arg].entries())
 
 const superTypeOf = (arg) => {
     if (arg instanceof Map) {
