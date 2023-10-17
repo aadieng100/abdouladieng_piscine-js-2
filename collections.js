@@ -14,7 +14,7 @@ const arrToObj = (arg) => {
     }
     return Obj
 }
-const strToObjt = (arg) => {
+const strToObj = (arg) => {
     const Obj = {}
     for (let i = 0 ; i < arg.length; i++) {
         Obj[''+i] = arg[i]
