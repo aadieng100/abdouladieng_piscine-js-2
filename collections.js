@@ -30,7 +30,7 @@ const superTypeOf = (arg) => {
         return 'Set'
     }
     if (arg !== null && typeof arg === 'object' && !Array.isArray(arg)) {
-        return 'Objet'
+        return 'Object'
     }
     if ((typeof arg) === 'string') {
         return 'String'
