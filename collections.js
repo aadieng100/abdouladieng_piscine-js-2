@@ -9,14 +9,14 @@ const objToArr = (arg) => Object.values(arg)
 const objToMap = (arg) => new Map(Object.entries(arg))
 const arrToObj = (arg) => {
     const Obj = {}
-    for (i = 0 ; i < arg.length; i++) {
+    for (let i = 0 ; i < arg.length; i++) {
         Obj[''+i] = arg[i]
     }
     return Obj
 }
 const strToObjet = (arg) => {
     const Obj = {}
-    for (i = 0 ; i < arg.length; i++) {
+    for (let i = 0 ; i < arg.length; i++) {
         Obj[''+i] = arg[i]
     }
     return Obj
