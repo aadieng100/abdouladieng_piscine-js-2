@@ -35,7 +35,7 @@ const superTypeOf = (arg) => {
     if ((typeof arg) === 'string') {
         return 'String'
     }
-    if ((typeof arg) === Number) {
+    if ((typeof arg) === 'number') {
         return 'Number'
     }
     if (Number.isNaN(arg)) {
