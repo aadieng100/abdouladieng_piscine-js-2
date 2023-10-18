@@ -1,0 +1,1 @@
+const multiply = (a,b) => b !== 0 ? multiply(a+a, b-1) : a
