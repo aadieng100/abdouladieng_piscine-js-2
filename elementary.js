@@ -1,2 +1,2 @@
-const multiply = (a,b) => b > 1 ? a + multiply(a, b-1) : a
-// console.log(multiply(10, 3))
+const multiply = (a,b) => b === 0 ? 0 : a + multiply(a, b-1)
+console.log(multiply(10, 3))
