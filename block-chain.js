@@ -3,7 +3,8 @@ const blockChain = (data, prev={index: 0, hash: '0'}) => {
   const chain = (data) => {
     return blockChain(data, prev)
   }
-  return {index: prev.index++, hash: hash, data: data, prev: prev, chain: chain(data)} 
+  const block = {index: prev.index++, hash: hash, data: data, prev: prev, chain: chain(data)}
+  return block
 }
 
 
