@@ -36,6 +36,9 @@ const trunc = (num) => {
     if (num === 0) {
         return 0
     }
+    if (num >= 0xfffffffff) {
+        return trunc(num-0xfffffffff) + 0xfffffffff
+    }
     let dec = modulo(num,1)
     if (num >= 0) {
         return num - dec
