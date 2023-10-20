@@ -6,5 +6,3 @@ const get = (src, path) => {
     }
     return src
 }
-
-console.log(get({ key: 'value' }, 'nx'))
