@@ -1,12 +1,8 @@
 const ionOut = (str) => {
-    const ionReg = /\w+(t)ion/g
+    const ionReg = /\w*(t)ion/g
     let tab = str.match(ionReg)
-    let res = []
     if (tab === null) {
-        return res
+        return []
     }
-    for (let i = 0 ; i < tab.length ; i++) {
-        res.push(tab[i].replace(/ion/, ''))
-    }
-    return res
+    return tab.map(match => match.slice(0, -3))
 }
