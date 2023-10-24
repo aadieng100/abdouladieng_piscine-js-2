@@ -11,5 +11,3 @@ const countLeapYears = (date) => {
     }
     return LeapYear
 }
-
-console.log(countLeapYears(new Date('1664-08-09')));
