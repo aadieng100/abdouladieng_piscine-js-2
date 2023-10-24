@@ -1,5 +1,5 @@
 const getURL = (str) => {
-    let urlReg = /(http|https):\/\/\w+\S+/g
+    let urlReg = /https?:\/\/\S+/g
     return str.match(urlReg)
 }
 
