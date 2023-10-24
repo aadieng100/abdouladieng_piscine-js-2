@@ -1,7 +1,7 @@
 const isLeapYear = (date) => (date.getFullYear() % 4 === 0 && date.getFullYear() % 100 !== 0) || (date.getFullYear() % 400 === 0)
 
 const countLeapYears = (date) => {
-    let LeapYear = (new Date('0001')).getFullYear() 
+    let LeapYear = 0
     date.setFullYear(date.getFullYear()-1)
     while(date.getFullYear() > 0) {
         if (isLeapYear(date)) {
@@ -11,3 +11,5 @@ const countLeapYears = (date) => {
     }
     return LeapYear
 }
+
+console.log(countLeapYears(new Date('1664-08-09')));
