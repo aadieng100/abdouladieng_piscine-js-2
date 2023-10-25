@@ -25,15 +25,11 @@ const filter1DistinctVowel = (arr) => {
     })
 }
 
-
-const leastOneVowel = /[aeiuo]/ig
-const filter1Vowel = (arr) => arr.filter((word) => leastOneVowel.test(word))
 const multiFilter = (arr) => {
     return arr.filter((obj) => {
         if (verify(obj)) return obj
     })
 }
-
 
 const verify = (obj) => {
     let starWithVowel = (filterStartVowel([obj.name])).length
