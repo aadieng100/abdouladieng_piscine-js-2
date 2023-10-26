@@ -1,7 +1,7 @@
 const filter = (arr, fn) => {
     let result = []
     for (let i = 0 ; i < arr.length ; i++) {
-        if (fn(arr[i])) {
+        if (fn(arr[i], i, arr)) {
             result.push(arr[i])
         }
     }
@@ -11,7 +11,7 @@ const filter = (arr, fn) => {
 const reject = (arr, fn) => {
     let result = []
     for (let i = 0 ; i < arr.length ; i++) {
-        if (!fn(arr[i])) {
+        if (!fn(arr[i], i, arr)) {
             result.push(arr[i])
         }
     }
