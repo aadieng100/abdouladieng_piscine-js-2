@@ -7,6 +7,4 @@ const sumOrMul = (arr,num=0) => arr.reduce((acc, cur) => {
     return isOdd(cur) ? acc + cur : acc * cur
 }, num )
 
-const funcExec = (arr, num=0) => arr.reduce((acc, cur) => {
-    return cur(acc)
-}, num)
+const funcExec = (arr, num=0) => arr.reduce((acc, cur) => cur(acc), num)
