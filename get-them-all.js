@@ -5,24 +5,19 @@ function getArchitects() {
 }
 
 const getClassical = () => {
-    const architects = document.getElementsByTagName("a")
-    const classicalArchitects = [...architects.getElementsByClassName("classical")]
+    const classicalArchitects = [...document.getElementsByClassName("classical")]
     const nonClassicalArchitects = [...architects.querySelectorAll('a:not(.classical)')]
     return [classicalArchitects, nonClassicalArchitects]
 }
 
 const getActive = () => {
-    const architects = document.getElementsByTagName("a")
-    const classicalArchitects = architects.getElementsByClassName("classical")
-    const activeClassicalArchitects = [...classicalArchitects.getElementsByClassName("active")]
-    const nonActiveClassicalArchitects = [...classicalArchitects.querySelectorAll('a:not(.active)')]
-    return [activeClassicalArchitects, nonActiveClassicalArchitects]
+    const activeArchitects = [...document.querySelectorAll("a.active")]
+    const nonActiveArchitects = [...document.querySelectorAll('a.classical:not(.active)')]
+    return [activeArchitects, nonActiveArchitects]
 }
 
 const getBonannoPisano = () => {
-    const architects = document.getElementsByTagName("a")
-    const classicalArchitects = architects.getElementsByClassName("classical")
-    const activeClassicalArchitects = [...classicalArchitects.querySelectorAll("a.classical.active:not(#BonannoPisano)")]
+    const activeClassicalArchitects = [...document.querySelectorAll("a.classical.active:not(#BonannoPisano)")]
     const BonannoPisano = activeClassicalArchitects.getElementsById("BonannoPisano")
     return [BonannoPisano, activeClassicalArchitects]
 }
