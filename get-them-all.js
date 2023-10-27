@@ -6,7 +6,7 @@ function getArchitects() {
 
 const getClassical = () => {
     const classicalArchitects = [...document.getElementsByClassName("classical")]
-    const nonClassicalArchitects = [...architects.querySelectorAll('a:not(.classical)')]
+    const nonClassicalArchitects = [...document.querySelectorAll('a:not(.classical)')]
     return [classicalArchitects, nonClassicalArchitects]
 }
 
