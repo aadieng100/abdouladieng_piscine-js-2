@@ -18,7 +18,7 @@ const getActive = () => {
 
 const getBonannoPisano = () => {
     const activeClassicalArchitects = [...document.querySelectorAll("a.classical.active:not(#BonannoPisano)")]
-    const BonannoPisano = activeClassicalArchitects.getElementsById("BonannoPisano")
+    const BonannoPisano = document.getElementsById("BonannoPisano")
     return [BonannoPisano, activeClassicalArchitects]
 }
 
