@@ -7,7 +7,7 @@ function getArchitects() {
 const getClassical = () => {
     const architects = document.getElementsByTagName("a")
     const classicalArchitects = [...architects.getElementsByClassName("classical")]
-    const nonClassicalArchitects = [...architects.getElementsByClassName("modern, baroque")]
+    const nonClassicalArchitects = [...architects.querySelectorAll(':not(.classical)')]
     return [classicalArchitects, nonClassicalArchitects]
 }
 
