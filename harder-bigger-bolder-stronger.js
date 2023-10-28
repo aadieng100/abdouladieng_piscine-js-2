@@ -11,18 +11,18 @@ export const generateLetters = () => {
         divs.style.fontSize = fSize + 'px'
         fSize++
         if (nbrDiv <= 40) {
-            divs.style.fontWeight = fWeigth + 'px'
-        }else if (nbrDiv <= 80) {
-            divs.style.fontWeight = (fWeigth + 100) + 'px' 
-        }else{
-            divs.style.fontWeight = (fWeigth*2) + 'px' 
+            divs.style.fontWeight = fWeigth + '' 
+        } else if (nbrDiv <= 80) {
+            divs.style.fontWeight = (fWeigth + 100) + ''
+        } else {
+            divs.style.fontWeight = (fWeigth * 2) + ''
         }
-        let randomIndex = Math.floor(Math.random()*alphabet.length)
+        let randomIndex = Math.floor(Math.random() * alphabet.length)
         divs.textContent = alphabet[randomIndex]
-        if (nbrDiv>=120) {
+        if (nbrDiv >= 120) {
             clearInterval(nInterval)
         }
         document.body.append(divs)
     }
-    nInterval = setInterval(createDiv,0)
+    nInterval = setInterval(createDiv)
 }
