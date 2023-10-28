@@ -8,10 +8,8 @@ export const generateLetters = () => {
         nbrDiv++
         let divs = document.createElement('div')
         divs.id = `${nbrDiv}`
-        if (nbrDiv >= 2) {
-            divs.style.fontSize = fSize + 'px'
-            fSize++
-        }
+        divs.style.fontSize = fSize + 'px'
+        fSize++
         if (nbrDiv <= 40) {
             divs.style.fontWeight = fWeigth + 'px'
         }else if (nbrDiv <= 80) {
