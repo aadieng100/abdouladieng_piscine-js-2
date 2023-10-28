@@ -13,5 +13,5 @@ export const pimp = () => {
         if (lastIndex + 1 > 2)
             classes.remove(classes[lastIndex - 1])
         else
-            classes.toggle('unpimp')
+            classes.remove(classes[lastIndex])
 }
