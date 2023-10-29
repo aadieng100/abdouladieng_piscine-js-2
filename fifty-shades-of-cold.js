@@ -18,12 +18,14 @@ const generateColdShades = () => {
     const clrs = ['aqua', 'blue', 'turquoise', 'green', 'cyan',
         'navy', 'purple'];
     colors.forEach(color => {
-        if (clrs.includes(color)) {
-            let dv = document.createElement('div');
-            dv.classList.add(color);
-            dv.textContent = `${color}`;
-            document.body.appendChild(dv);
-        }
+        clrs.forEach(clr => {
+            if (color.includes(clr)) {
+                let dv = document.createElement('div');
+                dv.classList.add(color);
+                dv.textContent = `${color}`;
+                document.body.appendChild(dv);
+            }
+        })
     });
 }
 
