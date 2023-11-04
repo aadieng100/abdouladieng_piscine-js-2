@@ -5,15 +5,15 @@ const interpolation = (obj) => {
 
     let y = duration / step
 
-    let count = 1
+    let count = 0
 
     let current = start
 
     let timer = setInterval(() => {
 
-        if (count <= step) {
+        if (count < step) {
 
-            callback([current, y*count])
+            callback([current, y*(count+1)])
 
             current += x
 
