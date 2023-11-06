@@ -8,7 +8,12 @@ const chunckStr = (str) => {
 }
 
 const getTextContent = async (arg) => {
-    let textFile = await readFile(arg, 'utf8')
+    let textFile = ''
+    try {
+        textFile = await readFile(arg, 'utf8')
+    }catch(er){
+        throw er
+    }
     let tabStr = textFile.split(' ')
     let finalStr = (tabStr.map(element => element = chunckStr(element))).join(' ')
     console.log(finalStr);
