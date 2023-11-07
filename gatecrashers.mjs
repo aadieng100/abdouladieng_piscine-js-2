@@ -1,63 +1,77 @@
-import http from 'http'
-import { writeFile } from 'fs/promises'
-import { Buffer } from 'node:buffer'
+import { createServer } from 'http';
+import { writeFile } from 'fs/promises';
 
-const host = 'localhost'
-const port = 5000
-const pathGuests = `guests`
-const bestFriends = ['Caleb_Squires', 'Tyrique_Dalton', 'Rahima_Young']
 
-const guestData = (req, res) => {
-  let statusCode = 200
-  res.setHeader('Content-Type', 'application/json')
-  const guestFile = `${req.url.slice(1)}.json`
+function authenticateUser(username, password) {
+    const allowedUsers = {
+        'Caleb_Squires': 'abracadabra',
+        'Tyrique_Dalton': 'abracadabra',
+        'Rahima_Young': 'abracadabra'
+    };
 
-  const errHandler = (err, statusCode, message) => {
-    let bodyRes = JSON.stringify({ error: message })
-
-    res
-      .writeHead(statusCode, {
-        'Content-Length': Buffer.byteLength(bodyRes)
-      })
-      .end(bodyRes)
-  }
-
-  //reading credentials
-
-  let baseAuthorusation = req.headers['authorization']
-  if (!baseAuthorusation) {
-    errHandler('no credentials found', 401, 'no credentials found')
-    return
-  }
-  let credentials = Buffer.from(baseAuthorusation.slice(6), 'base64')
-    .toString()
-    .split(':')
-
-  if (
-    !bestFriends.includes(credentials[0]) ||
-    credentials[1] !== 'abracadabra'
-  ) {
-    errHandler('wrong credentials', 401, 'Authorization Required%')
-    return
-  }
-
-  // in the test for this task they put body in the headers !!!!!
-  let bodyReq = req.headers['body']
-
-  writeFile(`${pathGuests}/${guestFile}`, bodyReq)
-    .then(() => {
-      let bodyRes = bodyReq
-      res
-        .writeHead(statusCode, {
-          'Content-Length': Buffer.byteLength(bodyRes)
-        })
-        .end(bodyRes)
-    })
-    .catch(errHandler)
+    return allowedUsers[username] === password;
 }
 
-const server = http.createServer(guestData)
-server.listen(port, host, () => {
-  console.log(`Server is running on http://${host}:${port}`)
-})
+const server = createServer((request, response) => {
+
+    const authHeader = request.headers['authorization'];
+
+    if (authHeader) {
+
+        const auth = authHeader.split(' ')[1];
+        const [username, password] = Buffer.from(auth, 'base64').toString().split(':');
+
+        if (authenticateUser(username, password)) {
+
+            if (request.method === 'POST') {
+                let body = '';
+        
+                request.on('data', (chunk) => {
+                    body += chunk;
+                });
+        
+                request.on('end', () => {
+                    try {
+                        const guestName = request.url.slice(1);
+                        const filePath = `./guests/${guestName}.json`;
+        
+                        writeFile(filePath, body, 'utf8')
+                            .then(() => {
+                                response.writeHead(200, { 'Content-Type': 'application/json' });
+                                response.end(body);
+                            })
+                            .catch((error) => {
+                                response.writeHead(500, { 'Content-Type': 'application/json' });
+                                const errorResponse = { error: 'server failed' };
+                                response.end(JSON.stringify(errorResponse));
+                            });
+                    } catch (error) {
+                        response.writeHead(500, { 'Content-Type': 'application/json' });
+                        const errorResponse = { error: 'server failed' };
+                        response.end(JSON.stringify(errorResponse));
+                    }
+                });
+            }else {
+                response.writeHead(404, { 'Content-Type': 'application/json' });
+                const errorResponse = { error: 'Invalid request method' };
+                response.end(JSON.stringify(errorResponse));
+            }
+        } else {
+            response.writeHead(401, { 'WWW-Authenticate': 'Basic realm="User Visible Realm"' });
+            response.end('Access Denied');
+        }
+
+    } else {
+        response.writeHead(404, { 'Content-Type': 'application/json' });
+        const errorResponse = { error: 'Invalid request method' };
+        response.end(JSON.stringify(errorResponse));
+    }
+});
+
+const PORT = 5000;
+
+server.listen(PORT, () => {
+    console.log(`Server listening on http://localhost:${PORT}/`);
+});
+
 
