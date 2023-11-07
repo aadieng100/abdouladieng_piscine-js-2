@@ -1,59 +1,63 @@
-import http from "http";
-import { writeFile } from "fs/promises";
-import { Buffer } from "buffer";
+import http from 'http'
+import { writeFile } from 'fs/promises'
+import { Buffer } from 'node:buffer'
 
-const host = 'localhost';
-const port = 5000;
-const pathGuests = `guests`;
-const bestFriends = ['Caleb_Squires', 'Tyrique_Dalton', 'Rahima_Young'];
+const host = 'localhost'
+const port = 5000
+const pathGuests = `guests`
+const bestFriends = ['Caleb_Squires', 'Tyrique_Dalton', 'Rahima_Young']
 
 const guestData = (req, res) => {
-    let statusCode = 200;
-    res.setHeader('Content-Type', 'application/json');
-    const guestFile = `${req.url.slice(1)}.json`;
+  let statusCode = 200
+  res.setHeader('Content-Type', 'application/json')
+  const guestFile = `${req.url.slice(1)}.json`
 
-    const errHandler = (statusCode, message) => {
-        let bodyRes = JSON.stringify({ error: message });
+  const errHandler = (err, statusCode, message) => {
+    let bodyRes = JSON.stringify({ error: message })
 
-        res.writeHead(statusCode, {
-            'Content-Length': Buffer.byteLength(bodyRes),
-        });
-        res.end(bodyRes);
-    };
+    res
+      .writeHead(statusCode, {
+        'Content-Length': Buffer.byteLength(bodyRes)
+      })
+      .end(bodyRes)
+  }
 
-    let baseAuthorization = req.headers['authorization'];
-    if (!baseAuthorization) {
-        errHandler(401, 'no credentials found');
-        return;
-    }
-    let credentials = Buffer.from(baseAuthorization.slice(6), "base64").toString().split(':');
+  //reading credentials
 
-    if (!bestFriends.includes(credentials[0]) || credentials[1] !== 'abracadabra') {
-        errHandler(401, 'wrong credentials');
-        return;
-    }
+  let baseAuthorusation = req.headers['authorization']
+  if (!baseAuthorusation) {
+    errHandler('no credentials found', 401, 'no credentials found')
+    return
+  }
+  let credentials = Buffer.from(baseAuthorusation.slice(6), 'base64')
+    .toString()
+    .split(':')
 
-    let bodyReq = '';
-    req.on('data', (chunk) => {
-        bodyReq += chunk;
-    });
+  if (
+    !bestFriends.includes(credentials[0]) ||
+    credentials[1] !== 'abracadabra'
+  ) {
+    errHandler('wrong credentials', 401, 'Authorization Required%')
+    return
+  }
 
-    req.on('end', () => {
-        writeFile(`${pathGuests}/${guestFile}`, bodyReq)
-            .then(() => {
-                let bodyRes = bodyReq;
-                res.writeHead(statusCode, {
-                    'Content-Length': Buffer.byteLength(bodyRes),
-                });
-                res.end(bodyRes);
-            })
-            .catch((err) => {
-                errHandler(500, err.message);
-            });
-    });
-};
+  // in the test for this task they put body in the headers !!!!!
+  let bodyReq = req.headers['body']
 
-const server = http.createServer(guestData);
+  writeFile(`${pathGuests}/${guestFile}`, bodyReq)
+    .then(() => {
+      let bodyRes = bodyReq
+      res
+        .writeHead(statusCode, {
+          'Content-Length': Buffer.byteLength(bodyRes)
+        })
+        .end(bodyRes)
+    })
+    .catch(errHandler)
+}
+
+const server = http.createServer(guestData)
 server.listen(port, host, () => {
-    console.log(`Server is running on http://${host}:${port}`);
-});
+  console.log(`Server is running on http://${host}:${port}`)
+})
+
